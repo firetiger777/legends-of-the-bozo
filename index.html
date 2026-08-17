@@ -64,7 +64,11 @@
   <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous card">&#8249;</button>
   <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next card">&#8250;</button>
   <div class="lb-inner" id="lbInner">
-    <figure class="lb-art"><img id="lbImg" alt=""></figure>
+    <!-- fetchpriority=high: the grid fires ~286 thumbnail requests, which saturate
+         the HTTP/2 connection (100 concurrent streams). Without this the opened
+         card's image queues at LOWEST priority behind them and is slow to appear,
+         worst of all on a #card= deep link where it's the only thing you want. -->
+    <figure class="lb-art"><img id="lbImg" alt="" fetchpriority="high" decoding="async"></figure>
     <aside class="lb-info">
       <p class="lb-num" id="lbNum"></p>
       <h2 id="lbName"></h2>
