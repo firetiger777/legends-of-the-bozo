@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legends of the Unga Bunga — Card Browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>Legends of the Unga Bunga</h1>
+    <p class="tagline">Browse the full set — <span id="totalCount"></span> card faces</p>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><line x1="13.5" y1="13.5" x2="18" y2="18"></line></svg>
+    <input id="q" type="search" placeholder="Search name, subtitle, rules text, or number…" autocomplete="off" spellcheck="false">
+  </label>
+</header>
+
+<nav class="filters" aria-label="Card filters">
+  <div class="facet">
+    <span class="facet-label">Type</span>
+    <div class="chips" id="fType"></div>
+  </div>
+  <div class="facet">
+    <span class="facet-label">Aspect</span>
+    <div class="chips" id="fAspect"></div>
+  </div>
+  <div class="facet">
+    <span class="facet-label">Rarity</span>
+    <div class="chips" id="fRarity"></div>
+  </div>
+  <div class="facet facet-inline">
+    <span class="facet-label">Trait</span>
+    <select id="fTrait"><option value="">Any trait</option></select>
+  </div>
+  <div class="facet facet-inline">
+    <span class="facet-label">Sort</span>
+    <select id="fSort">
+      <option value="num-asc">Card number ↑</option>
+      <option value="num-desc">Card number ↓</option>
+      <option value="name-asc">Name A–Z</option>
+      <option value="name-desc">Name Z–A</option>
+      <option value="cost-asc">Cost ↑</option>
+      <option value="cost-desc">Cost ↓</option>
+    </select>
+  </div>
+  <div class="facet-actions">
+    <output id="count" class="count"></output>
+    <button id="clear" type="button" class="clear" hidden>Clear filters</button>
+  </div>
+</nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No cards match those filters.</p>
+</main>
+
+<!-- click-through view -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbName">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous card">&#8249;</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next card">&#8250;</button>
+  <div class="lb-inner" id="lbInner">
+    <figure class="lb-art"><img id="lbImg" alt=""></figure>
+    <aside class="lb-info">
+      <p class="lb-num" id="lbNum"></p>
+      <h2 id="lbName"></h2>
+      <p class="lb-sub" id="lbSub"></p>
+      <div class="lb-badges" id="lbBadges"></div>
+      <dl class="lb-stats" id="lbStats"></dl>
+      <div class="lb-traits" id="lbTraits"></div>
+      <div class="lb-text" id="lbText"></div>
+      <button class="lb-flip" id="lbFlip" type="button" hidden></button>
+    </aside>
+  </div>
+</div>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
